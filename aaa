@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عباس PS4</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080e1c;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:linear-gradient(135deg,#003b91,#087cff);
+ text-align:center;
+ padding:28px 10px;
+}
+header h1{margin:0;font-size:32px}
+header p{color:#d8eaff}
+.search{padding:16px}
+.search input{
+ width:100%;
+ padding:15px;
+ border:1px solid #2776d9;
+ border-radius:12px;
+ background:#18243a;
+ color:white;
+ font-size:16px;
+}
+h2{padding:0 15px;color:#48a0ff}
+.count{padding:0 15px;color:#a9c9ed}
+.games{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+ padding:13px;
+}
+.game{
+ background:#17243a;
+ border:1px solid #29466c;
+ border-radius:12px;
+ overflow:hidden;
+}
+.game img{
+ width:100%;
+ aspect-ratio:3/4;
+ object-fit:cover;
+ display:block;
+}
+.game p{
+ text-align:center;
+ padding:12px 5px;
+ margin:0;
+ font-size:14px;
+ font-weight:bold;
+}
+.placeholder{
+ aspect-ratio:3/4;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:10px;
+ color:#8dbbff;
+ background:#263b5a;
+ font-weight:bold;
+}
+footer{
+ margin-top:25px;
+ padding:25px;
+ text-align:center;
+ background:#111c30;
+ color:#62aaff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎮 عباس PS4</h1>
+<p>مكتبة أفضل ألعاب بلايستيشن 4</p>
+</header>
+
+<div class="search">
+<input id="search" type="text"
+placeholder="🔍 ابحث عن لعبة..."
+oninput="searchGames()">
+</div>
+
+<h2>🔥 مكتبة الألعاب</h2>
+<div class="count" id="count">150 لعبة</div>
+
+<div class="games" id="games"></div>
+
+<footer>
+عباس PS4 © 2026
+<p>جميع حقوق التصميم محفوظة</p>
+</footer>
+
+<script>
+
+const games = [
+
+"GTA V",
+"God of War",
+"Marvel's Spider-Man",
+"The Last of Us Part II",
+"Uncharted 4",
+"Ghost of Tsushima",
+"Red Dead Redemption 2",
+"Resident Evil 2",
+"Resident Evil 3",
+"Resident Evil 4",
+
+"Resident Evil Village",
+"FIFA 23",
+"EA Sports FC 24",
+"EA Sports FC 25",
+"PES 2021",
+"eFootball",
+"Call of Duty Modern Warfare",
+"Call of Duty Black Ops 3",
+"Call of Duty WWII",
+"Call of Duty Warzone",
+
+"Battlefield 1",
+"Battlefield 4",
+"Battlefield V",
+"Far Cry 5",
+"Far Cry 6",
+"Assassin's Creed Origins",
+"Assassin's Creed Odyssey",
+"Assassin's Creed Valhalla",
+"Assassin's Creed Unity",
+"Assassin's Creed Syndicate",
+
+"Watch Dogs",
+"Watch Dogs 2",
+"Watch Dogs Legion",
+"Days Gone",
+"Detroit Become Human",
+"Until Dawn",
+"Heavy Rain",
+"Beyond Two Souls",
+"Bloodborne",
+"Elden Ring",
+
+"Dark Souls III",
+" Sekiro: Shadows Die Twice",
+"Final Fantasy XV",
+"Final Fantasy VII Remake",
+"Kingdom Hearts III",
+"Tekken 7",
+"Mortal Kombat 11",
+"Street Fighter V",
+"UFC 4",
+"WWE 2K23",
+
+"Dragon Ball FighterZ",
+"Dragon Ball Z Kakarot",
+"Naruto Ultimate Ninja Storm 4",
+"Jump Force",
+"One Piece Pirate Warriors 4",
+"Crash Bandicoot N Sane Trilogy",
+"Crash Team Racing",
+"Spyro Reignited Trilogy",
+"Sonic Mania",
+"Sonic Forces",
+
+"Ratchet and Clank",
+"LittleBigPlanet 3",
+"Dreams",
+"Astro Bot",
+"Knack",
+"Knack 2",
+"Shadow of the Colossus",
+"The Order 1886",
+"Infamous Second Son",
+"Infamous First Light",
+
+"Metal Gear Solid V",
+"Hitman 3",
+"Sniper Elite 4",
+"Sniper Elite 5",
+"Tom Clancy's The Division",
+"The Division 2",
+"Ghost Recon Wildlands",
+"Ghost Recon Breakpoint",
+"Rainbow Six Siege",
+"Payday 2",
+
+"Borderlands 3",
+"Far Cry Primal",
+"Mad Max",
+"Just Cause 3",
+"Just Cause 4",
+"Sleeping Dogs",
+"Mafia Definitive Edition",
+"Mafia III",
+"L.A. Noire",
+"Yakuza 0",
+
+"Yakuza Kiwami",
+"Yakuza Like a Dragon",
+"Judgment",
+"Control",
+"Alan Wake Remastered",
+"Quantum Break",
+"Metro Exodus",
+"Metro Redux",
+"Dying Light",
+"Dying Light 2",
+
+"Dead Island Definitive Edition",
+"Dead Island 2",
+"Days Gone",
+"The Evil Within",
+"The Evil Within 2",
+"Outlast",
+"Outlast 2",
+"Little Nightmares",
+"Little Nightmares II",
+"Alien Isolation",
+
+"Subnautica",
+"Stray",
+"Journey",
+"Abzu",
+"Firewatch",
+"Inside",
+"Limbo",
+"Celeste",
+"Hollow Knight",
+"Dead Cells",
+
+"Terraria",
+"Stardew Valley",
+"Minecraft",
+"Fortnite",
+"Rocket League",
+"Apex Legends",
+"Overwatch 2",
+"Fall Guys",
+"Among Us",
+"Human Fall Flat",
+
+"ARK Survival Evolved",
+"Rust",
+"Conan Exiles",
+"The Forest",
+"Farming Simulator 22",
+"SnowRunner",
+"Need for Speed Heat",
+"Need for Speed Payback",
+"Need for Speed Rivals",
+"Gran Turismo Sport",
+
+"Gran Turismo 7",
+"Driveclub",
+"Project CARS 2",
+"F1 23",
+"F1 24",
+"DiRT Rally 2.0",
+"Assetto Corsa",
+"Trackmania Turbo",
+"Burnout Paradise Remastered",
+"Hot Wheels Unleashed"
+
+];
+
+// إنشاء بطاقات الألعاب
+const container = document.getElementById("games");
+
+games.forEach((name,index)=>{
+
+ const card=document.createElement("div");
+ card.className="game";
+
+ const image=document.createElement("img");
+ image.alt=name;
+ image.loading="lazy";
+
+ const title=document.createElement("p");
+ title.textContent=name;
+
+ card.appendChild(image);
+ card.appendChild(title);
+ container.appendChild(card);
+
+ // صورة GTA V التي أرسلتها
+ if(index===0){
+   image.src="gta-v.jpg";
+ }else{
+   // البحث عن صورة اللعبة تلقائياً
+   image.style.display="none";
+
+   const placeholder=document.createElement("div");
+   placeholder.className="placeholder";
+   placeholder.textContent=name;
+   card.insertBefore(placeholder,title);
+
+   fetch(
+    "https://en.wikipedia.org/api/rest_v1/page/summary/"
+    +encodeURIComponent(name)
+   )
+   .then(response=>{
+     if(!response.ok) throw new Error("No image");
+     return response.json();
+   })
+   .then(data=>{
+     if(data.thumbnail && data.thumbnail.source){
+       image.src=data.thumbnail.source;
+       image.style.display="block";
+       placeholder.remove();
+     }
+   })
+   .catch(()=>{});
+ }
+
+ image.onerror=()=>{
+   if(index===0){
+     image.style.display="none";
+   }
+ };
+
+});
+
+// البحث عن الألعاب
+function searchGames(){
+ const value=document
+ .getElementById("search")
+ .value.toLowerCase();
+
+ let visible=0;
+
+ document.querySelectorAll(".game").forEach(card=>{
+   const name=card.querySelector("p")
+   .textContent.toLowerCase();
+
+   if(name.includes(value)){
+     card.style.display="block";
+     visible++;
+   }else{
+     card.style.display="none";
+   }
+ });
+
+ document.getElementById("count").textContent=
+ visible+" لعبة";
+}
+
+</script>
+
+</body>
+</html>
